@@ -3,7 +3,7 @@ import shutil
 import json
 import glob
 
-base_dir = "/Volumes/600g/app1/vs-plugin"
+base_dir = os.getcwd()
 packages_dir = os.path.join(base_dir, "packages")
 
 # 修复上一版脚本的引用问题
