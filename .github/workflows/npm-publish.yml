@@ -1,0 +1,53 @@
+name: Publish to NPM
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+          
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Download VSIX Files
+        run: |
+          chmod +x download_remote_ssh.sh
+          ./download_remote_ssh.sh
+
+      - name: Download VS Code Server Files
+        run: |
+          chmod +x download_vscode_server.sh
+          ./download_vscode_server.sh
+
+      - name: Split into NPM Packages
+        run: |
+          python3 split_packages_v2.py
+
+      - name: Publish all packages to NPM
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          cd packages
+          for pkg in core server-1.95-x64 server-1.95-arm64 server-1.104-x64 server-1.104-arm64; do
+            echo "==================================="
+            echo "Publishing $pkg"
+            echo "==================================="
+            cd $pkg
+            npm publish --access public
+            cd ..
+          done

@@ -1,0 +1,10 @@
+# 忽略下载的庞大二进制文件，交给 GitHub Actions 运行时去动态拉取
+vsix/
+vscode-server/
+packages/
+versions_cache.json
+download_concurrent.py
+*.tgz
+
+# macOS specific
+.DS_Store

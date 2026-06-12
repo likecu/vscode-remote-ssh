@@ -1,0 +1,31 @@
+{
+  "name": "likecu-vscode-remote-ssh",
+  "version": "2.0.0",
+  "description": "VS Code Remote-SSH 插件 + Server 离线包集合，适配 VS Code 1.95.x 和 1.104.x",
+  "main": "index.js",
+  "scripts": {
+    "list": "node index.js"
+  },
+  "bin": {
+    "remote-ssh-vsix": "./index.js"
+  },
+  "keywords": [
+    "vscode",
+    "remote-ssh",
+    "vsix",
+    "offline",
+    "extension"
+  ],
+  "author": "likecu",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/likecu/vscode-remote-ssh"
+  },
+  "files": [
+    "vsix/",
+    "vscode-server/",
+    "index.js",
+    "README.md"
+  ]
+}
